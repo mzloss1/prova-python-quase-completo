@@ -21,8 +21,7 @@ while True:
   5 - Sair
   Escolha uma opção:
   ''')
-    try:
-        opcao = int(input('escolha uma opção -> '))
+    try: opcao = int(input('escolha uma opção -> '))
     except ValueError:
         print("\n[!] Por favor, digite um número válido.\n")
         continue
@@ -84,27 +83,29 @@ while True:
             print("\n[!] Erro: digite apenas números para a matrícula.\n")
             continue
 
-            dados = {
-                'tabela': 'alunos',
-                'campos': {
-                    'todos': '*',
-                }
-           } 
-                
-            registros = db.selecionar(dados)
-            encontrado = False
-        
-        for id_aluno,matricula, nome, curso, nota in registros:
-         if matricula == busca_mat:
-            print("\n-> Aluno encontrado:")
-            print(f"   ID: {id_aluno}")
-            print(f"   Nome: {nome}")
-            print(f"   Matrícula: {matricula}")
-            print(f"   Curso: {curso}")
-            print(f"   Nota: {nota}\n")
-            encontrado = True
-            break
-        
+        dados = {
+            'tabela': 'alunos',
+            'campos': {
+                'todos': '*',
+            }
+        }
+
+        registros = db.selecionar(dados)
+        encontrado = False
+
+        for id_aluno, matricula, nome, curso, nota in registros:
+            if matricula == busca_mat:
+                print("\n-> Aluno encontrado:")
+                print(f"   ID: {id_aluno}")
+                print(f"   Nome: {nome}")
+                print(f"   Matrícula: {matricula}")
+                print(f"   Curso: {curso}")
+                print(f"   Nota: {nota}\n")
+                encontrado = True
+                break
+
+        if not encontrado:
+            print("\n[!] Nenhum aluno encontrado com essa matrícula.\n")
             print("\n[!] Nenhum aluno encontrado com essa matrícula.\n")
 
     elif opcao == 4:
